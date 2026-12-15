@@ -1,0 +1,28 @@
+﻿@page
+@model WebApp.Pages.Account.VerifyMfaBackupModel
+@{
+    ViewData["Title"] = "Weryfikacja MFA (Kod zapasowy)";
+}
+
+<h2>Weryfikacja MFA</h2>
+
+<p>Wprowadź jeden z jednorazowych kodów zapasowych, które otrzymałeś podczas konfiguracji MFA</p>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger mb-2"></div>
+    <div class="mb-2">
+        <label>Kod zapasowy</label>
+        <input asp-for="BackupCode" class="form-control" />
+        <span asp-validation-for="BackupCode" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Potwierdź</button>
+</form>
+
+<div class="mt-2 text-center">
+    <a asp-page="/Account/VerifyMfa" class="btn btn-link">Masz dostęp do aplikacji? Wprowadź kod TOTP</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,41 @@
+﻿@page
+@model WebApp.Pages.Account.ManageModel
+@{
+    ViewData["Title"] = "Zarządzanie kontem";
+}
+
+<h2>Zarządzanie kontem</h2>
+
+@if (TempData["StatusMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["StatusMessage"]</div>
+}
+
+<div class="card mt-3 p-3">
+    <h4>Uwierzytelnianie wieloskładnikowe (MFA)</h4>
+    <p>
+        Status:
+        <strong class="@(Model.MfaEnabled ? "text-success" : "text-danger")">
+            @(Model.MfaEnabled ? "Włączone" : "Wyłączone")
+        </strong>
+    </p>
+
+    @if (!Model.MfaEnabled)
+    {
+        <a asp-page="/Account/EnableMfa" class="btn btn-primary">Włącz MFA</a>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="DisableMfa">
+            <button type="submit" class="btn btn-danger">Wyłącz MFA</button>
+        </form>
+    }
+</div>
+
+<div class="card mt-3 p-3">
+    <h4>Kody zapasowe</h4>
+
+    <a asp-page="/Account/GenerateBackupCodes" class="btn btn-secondary">
+        Zarządzaj kodami zapasowymi
+    </a>
+</div>

@@ -1,0 +1,29 @@
+﻿@page
+@model WebApp.Pages.Account.EnableMfaModel
+@{
+    ViewData["Title"] = "Aktywuj MFA";
+}
+
+<h2>Aktywacja Multi-Factor Authentication</h2>
+
+<p>Zeskanuj kod w aplikacji Google Authenticator:</p>
+<img src="data:image/png;base64,@Model.QrImageBase64"
+     alt="Kod QR do konfiguracji MFA"
+     style="max-width:240px" />
+
+<p>Lub wpisz ręcznie wygenerowany kod:</p>
+<pre>@Model.Secret</pre>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div>
+        <label>Wprowadź kod z aplikacji:</label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Aktywuj MFA</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

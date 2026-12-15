@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Elementy rozwiązania/" />
+  <Project Path="HashDemo/HashDemo.csproj" />
+  <Project Path="WebApp/WebApp.csproj" Id="4fe82856-d38a-4adf-b9b5-25f05366455f" />
+</Solution>

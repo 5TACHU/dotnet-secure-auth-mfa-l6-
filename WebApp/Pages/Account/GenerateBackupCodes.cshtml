@@ -1,0 +1,36 @@
+﻿@page
+@model WebApp.Pages.Account.GenerateBackupCodesModel
+@{
+    ViewData["Title"] = "Kody zapasowe";
+}
+
+<h2>Generuj kody zapasowe</h2>
+
+<p>
+    Wygeneruj zestaw jednorazowych kodów zapasowych, które pozwolą uzyskać dostęp do konta w razie braku możliwości uwierzytelniania wieloskładnikowego.
+    Pamiętaj, aby zapisać je w bezpiecznym miejscu, gdyż będą widoczne tylko raz. Wygenerowanie kodów może zająć do kilku sekund.
+</p>
+
+<form method="post" asp-page-handler="Generate">
+    <button type="submit" class="btn btn-warning">Wygeneruj nowe kody (10)</button>
+</form>
+
+@if (Model.Codes != null)
+{
+    <div class="mt-3">
+        <h4>Wygenerowane kody zapasowe</h4>
+        <pre style="font-size:1.1rem;">
+        @foreach (var code in Model.Codes)
+        {
+                    @($"{code}\n")
+        }
+                </pre>
+        <p class="text-muted"><strong>Uwaga!</strong> Te kody są wyświetlane jednorazowo. Po wejściu ponownie na tę stronę nie będą już widoczne.</p>
+    </div>
+}
+else
+{
+    <div class="mt-3">
+        <p>Liczba pozostałych niewykorzystanych kodów: <strong>@Model.RemainingCodesCount</strong></p>
+    </div>
+}
